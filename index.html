@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A responsive image gallery with lightbox, filters, and smooth transitions."
+    />
+    <title>Lumina Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">◈</span>
+          <h1>Lumina Gallery</h1>
+        </div>
+        <p class="tagline">Curated moments in light &amp; shadow</p>
+      </div>
+    </header>
+
+    <main class="gallery-main">
+      <nav class="filter-bar" aria-label="Image categories">
+        <button class="filter-btn active" data-filter="all" type="button">
+          All
+        </button>
+        <button class="filter-btn" data-filter="nature" type="button">
+          Nature
+        </button>
+        <button class="filter-btn" data-filter="architecture" type="button">
+          Architecture
+        </button>
+        <button class="filter-btn" data-filter="portrait" type="button">
+          Portrait
+        </button>
+        <button class="filter-btn" data-filter="abstract" type="button">
+          Abstract
+        </button>
+      </nav>
+
+      <p class="gallery-count" id="galleryCount" aria-live="polite">
+        Showing 12 images
+      </p>
+
+      <section class="gallery-grid" id="galleryGrid" aria-label="Image gallery">
+        <!-- Images injected by JavaScript -->
+      </section>
+    </main>
+
+    <!-- Lightbox -->
+    <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+      <div class="lightbox-backdrop" data-close></div>
+      <div class="lightbox-content">
+        <button
+          class="lightbox-close"
+          id="lightboxClose"
+          type="button"
+          aria-label="Close lightbox"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path
+              d="M18 6L6 18M6 6l12 12"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <button
+          class="lightbox-nav lightbox-prev"
+          id="lightboxPrev"
+          type="button"
+          aria-label="Previous image"
+        >
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path
+              d="M15 18l-6-6 6-6"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+          </svg>
+        </button>
+
+        <figure class="lightbox-figure">
+          <img class="lightbox-image" id="lightboxImage" src="" alt="" />
+          <figcaption class="lightbox-caption">
+            <span class="lightbox-title" id="lightboxTitle"></span>
+            <span class="lightbox-category" id="lightboxCategory"></span>
+          </figcaption>
+        </figure>
+
+        <button
+          class="lightbox-nav lightbox-next"
+          id="lightboxNext"
+          type="button"
+          aria-label="Next image"
+        >
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path
+              d="M9 18l6-6-6-6"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+          </svg>
+        </button>
+
+        <div class="lightbox-counter" id="lightboxCounter" aria-live="polite">
+          1 / 12
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <p>Built with HTML, CSS &amp; JavaScript</p>
+    </footer>
+
+    <script src="script.js" type="module"></script>
+  </body>
+</html>
